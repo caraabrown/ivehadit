@@ -48,18 +48,18 @@
 
   /* ---------- HEADER / HOME ---------- */
   .hero{
-    position:relative;min-height:100vh;min-height:100svh;
+    position:relative;overflow:hidden;min-height:100vh;min-height:100svh;
     display:flex;align-items:flex-end;padding:120px 24px 88px;
     background-color:#0f2a2b;
     background-image:
-      linear-gradient(180deg,rgba(10,26,28,.10) 0%,rgba(10,26,28,.30) 40%,rgba(10,26,28,.88) 82%,#0a1a1c 100%),
-      url('header.mov'),
       radial-gradient(ellipse at 18% 22%,rgba(25,145,129,.60) 0%,transparent 55%),
       radial-gradient(ellipse at 85% 28%,rgba(249,121,88,.45) 0%,transparent 50%),
       radial-gradient(ellipse at 55% 95%,rgba(191,0,52,.50) 0%,transparent 60%);
     background-size:cover;background-position:center;background-repeat:no-repeat;
   }
-  .hero-inner{width:100%;max-width:1100px;margin:0 auto}
+  .hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,26,28,.10) 0%,rgba(10,26,28,.30) 40%,rgba(10,26,28,.88) 82%,#0a1a1c 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto}
   .eyebrow{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
   .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,10vw,120px);line-height:.95;letter-spacing:-.02em;max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
   .lede{margin-top:22px;font-size:clamp(19px,2.3vw,23px);color:#e2e0e8;max-width:34ch}
@@ -154,7 +154,7 @@
 <body>
 
 <nav class="menubar" id="menubar" aria-label="Main">
-  <a class="brand" href="#top">For Mom &amp; Dad</a>
+  <a class="brand" href="#top">For Alan & Carolyn</a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     Menu
@@ -175,6 +175,8 @@
 </nav>
 
 <header class="hero" id="top">
+  <!-- EDIT: the header video file name goes inside src="..." -->
+  <video class="hero-video" src="header.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
   <div class="hero-inner">
     <!-- EDIT: the small line above the headline -->
     <p class="eyebrow">LISTEN UP!</p>
@@ -226,7 +228,8 @@
    EDIT YOUR MEMOS HERE
    title: the big words on the card
    note:  the one sentence under it
-   file:  the audio file name, spelled exactly as uploaded
+   file:  memos/ plus the audio file name, spelled exactly
+          as uploaded (example: "memos/memo-5.m4a")
    To add a memo: copy the last line, paste it underneath,
    then change the words and the file name.
    Always add new memos at the BOTTOM of this list.
@@ -234,22 +237,23 @@
    is tagged "New Episode!" automatically.
    ===================================================== */
 const MEMOS = [
-  { title: "Thank you for everything", note: "A few words I don't say often enough.",                 file: "memo-1.m4a" },
-  { title: "A favorite memory",        note: "The one I come back to whenever I miss home.",          file: "memo-2.m4a" },
-  { title: "Just because",             note: "No reason at all, I just wanted you to hear my voice.", file: "memo-3.m4a" },
-  { title: "For a hard day",           note: "Play this one whenever you need a little lift.",        file: "memo-4.m4a" },
+  { title: "Thank you for everything", note: "A few words I don't say often enough.",                 file: "memos/memo-1.m4a" },
+  { title: "A favorite memory",        note: "The one I come back to whenever I miss home.",          file: "memos/memo-2.m4a" },
+  { title: "Just because",             note: "No reason at all, I just wanted you to hear my voice.", file: "memos/memo-3.m4a" },
+  { title: "For a hard day",           note: "Play this one whenever you need a little lift.",        file: "memos/memo-4.m4a" },
 ];
 
 /* =====================================================
    ROTATING PHOTOS AND MOVIES (left side)
-   List the file names, spelled exactly as uploaded.
+   List each file as slides/ plus its name, spelled exactly
+   as uploaded (example: "slides/image-7.png").
    They show in this order, then start over.
    Photos (.jpg or .png) stay up for SECONDS_PER_PHOTO.
    Movies (.mp4) play once, silently, then the next one shows.
    To add one: put a comma after the last name, then type
    the new name inside quote marks.
    ===================================================== */
-const SLIDES = [ "movie-11.mp4", "movie-1.mp4", "image-2.png", "image-3.png","movie-2.mp4", "movie-3.mp4", "image-6.png", "image-4.png","movie-4.mp4", "movie-5.mp4", "image-5.png", "image-1.png"];
+const SLIDES = [ "slides/movie-11.mp4", "slides/movie-1.mp4", "slides/image-2.png", "slides/image-3.png", "slides/movie-2.mp4", "slides/movie-3.mp4", "slides/image-6.png", "slides/image-4.png", "slides/movie-4.mp4", "slides/movie-5.mp4", "slides/image-5.png", "slides/image-1.png" ];
 const SECONDS_PER_PHOTO = 4;
 /* ===== Nothing below this line needs editing ===== */
 
@@ -477,6 +481,18 @@ const SECONDS_PER_PHOTO = 4;
     t.msg.hidden = false;
     current = null;
   });
+})();
+
+(function () {
+  const v = document.querySelector('.hero-video');
+  if (!v) return;
+  const hide = () => { v.style.display = 'none'; };
+  v.addEventListener('error', hide);
+  v.muted = true;
+  const p = v.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(err => { if (!err || err.name !== 'AbortError') hide(); });
+  }
 })();
 
 (function () {
