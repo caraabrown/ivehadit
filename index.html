@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>For Mom & Dad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d17;
+    --surface:#141829;
+    --surface-hi:#1a1f35;
+    --line:rgba(255,255,255,.08);
+    --text:#f3f0ea;
+    --muted:#aeb2c6;
+    --emerald:#34c496;
+    --sapphire:#5b86ff;
+    --amethyst:#ad78f2;
+    --garnet:#e8607a;
+    --topaz:#eab452;
+    --display:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+
+  /* ---------- HEADER / HOME ---------- */
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;align-items:flex-end;padding:120px 24px 88px;
+    background-color:#10142a;
+    background-image:
+      linear-gradient(180deg,rgba(11,13,23,.10) 0%,rgba(11,13,23,.30) 40%,rgba(11,13,23,.88) 82%,#0b0d17 100%),
+      url('header.jpg'),
+      radial-gradient(ellipse at 18% 22%,#1c5a63 0%,transparent 55%),
+      radial-gradient(ellipse at 85% 28%,#40276e 0%,transparent 52%),
+      radial-gradient(ellipse at 55% 95%,#5e1f37 0%,transparent 60%);
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+  }
+  .hero-inner{width:100%;max-width:1100px;margin:0 auto}
+  .eyebrow{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--topaz);margin-bottom:18px}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,10vw,120px);line-height:.95;letter-spacing:-.02em;max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .lede{margin-top:22px;font-size:clamp(19px,2.3vw,23px);color:#e2e0e8;max-width:34ch}
+  .cue{margin-top:40px;display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(11,13,23,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);text-decoration:none;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.06em;transition:border-color .2s,color .2s}
+  .cue:hover,.cue:focus-visible{border-color:var(--emerald);color:var(--emerald);outline:none}
+  .cue svg{width:18px;height:18px}
+
+  /* ---------- MEMO TILES ---------- */
+  .memos{max-width:1100px;margin:0 auto;padding:72px 24px 120px}
+  .memos h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,42px);letter-spacing:-.01em}
+  .hint{color:var(--muted);margin:8px 0 36px}
+  .grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+  .tile{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;transition:background .25s,border-color .25s}
+  .tile::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+  .tile:hover{background:var(--surface-hi)}
+  .tile.is-active{background:var(--surface-hi);border-color:var(--accent)}
+  .tile-btn{display:flex;flex-direction:column;gap:12px;width:100%;padding:28px 28px 24px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:20px}
+  .tile-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+  .tile-top{display:flex;align-items:center;justify-content:space-between}
+  .num{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.22em;color:var(--accent)}
+  .tile-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.04em;line-height:1.2}
+  .badge[hidden]{display:none}
+  .play{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);transition:background .2s,color .2s}
+  .play svg{width:22px;height:22px}
+  .i-pause{display:none}
+  .tile.is-playing .i-play{display:none}
+  .tile.is-playing .i-pause{display:block}
+  .tile-btn:hover .play,.tile.is-active .play{background:var(--accent);color:var(--bg)}
+  .title{display:block;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2}
+  .desc{display:block;color:var(--muted);font-size:17px}
+
+  .player{padding:0 28px 24px}
+  .player[hidden],.msg[hidden]{display:none}
+  .seek{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--pct:0%}
+  .seek::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--accent) var(--pct),rgba(255,255,255,.14) var(--pct))}
+  .seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--text);border:0}
+  .seek::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+  .seek::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+  .seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--text);border:0}
+  .seek:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+  .times{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .msg{padding:0 28px 24px;font-size:15px;color:var(--garnet)}
+
+  @media (max-width:600px){
+    .hero{padding:96px 20px 64px}
+    .memos{padding:56px 20px 96px}
+    .tile-btn{padding:24px 22px 20px}
+    .player,.msg{padding:0 22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <!-- EDIT: the small line above the headline -->
+    <p class="eyebrow">Voice notes</p>
+    <!-- EDIT: the big headline -->
+    <h1>For Mom & Dad</h1>
+    <!-- EDIT: the sentence under the headline -->
+    <p class="lede">A few messages recorded just for you. Press play whenever you'd like to hear from me.</p>
+    <a class="cue" href="#memos">Start listening
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="memos" id="memos">
+  <h2>Messages</h2>
+  <p class="hint">Tap any card to listen. Tap it again to pause.</p>
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<template id="tile-tpl">
+  <li class="tile">
+    <button class="tile-btn" type="button" aria-pressed="false">
+      <span class="tile-top">
+        <span class="tile-meta">
+          <span class="num"></span>
+          <span class="badge" hidden>New Episode!</span>
+        </span>
+        <span class="play" aria-hidden="true">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </span>
+      </span>
+      <span class="title"></span>
+      <span class="desc"></span>
+    </button>
+    <div class="player" hidden>
+      <input class="seek" type="range" min="0" max="1000" step="1" value="0">
+      <div class="times"><span class="cur">0:00</span><span class="dur">--:--</span></div>
+    </div>
+    <p class="msg" role="status" hidden></p>
+  </li>
+</template>
+
+<script>
+/* =====================================================
+   EDIT YOUR MEMOS HERE
+   title: the big words on the card
+   note:  the one sentence under it
+   file:  the audio file name, spelled exactly as uploaded
+   To add a memo: copy the last line, paste it underneath,
+   then change the words and the file name.
+   The LAST line is always tagged "New Episode!" automatically.
+   ===================================================== */
+const MEMOS = [
+  { title: "Thank you for everything", note: "A few words I don't say often enough.",                 file: "memo-1.m4a" },
+  { title: "A favorite memory",        note: "The one I come back to whenever I miss home.",          file: "memo-2.m4a" },
+  { title: "Just because",             note: "No reason at all, I just wanted you to hear my voice.", file: "memo-3.m4a" },
+  { title: "For a hard day",           note: "Play this one whenever you need a little lift.",        file: "memo-4.m4a" },
+];
+/* ===== Nothing below this line needs editing ===== */
+
+(function () {
+  const ACCENTS = ['--emerald', '--sapphire', '--amethyst', '--garnet', '--topaz'];
+  const grid = document.getElementById('grid');
+  const tpl = document.getElementById('tile-tpl');
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  let current = null;
+
+  const fmt = s => {
+    if (!isFinite(s) || s < 0) return '--:--';
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ':' + String(sec).padStart(2, '0');
+  };
+
+  function reset(t) {
+    t.li.classList.remove('is-active', 'is-playing');
+    t.btn.setAttribute('aria-pressed', 'false');
+    t.player.hidden = true;
+    t.seek.value = 0;
+    t.seek.style.setProperty('--pct', '0%');
+    t.cur.textContent = '0:00';
+  }
+
+  function start() {
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function select(t) {
+    if (current) reset(current);
+    current = t;
+    t.msg.hidden = true;
+    t.li.classList.add('is-active');
+    t.player.hidden = false;
+    t.dur.textContent = '--:--';
+    audio.src = t.memo.file;
+    start();
+  }
+
+  function paint() {
+    if (!current) return;
+    const d = audio.duration, c = audio.currentTime;
+    const pct = (isFinite(d) && d > 0) ? c / d : 0;
+    current.seek.value = Math.round(pct * 1000);
+    current.seek.style.setProperty('--pct', (pct * 100).toFixed(2) + '%');
+    current.cur.textContent = fmt(c);
+  }
+
+  MEMOS.forEach((memo, i) => {
+    const li = tpl.content.firstElementChild.cloneNode(true);
+    li.style.setProperty('--accent', 'var(' + ACCENTS[i % ACCENTS.length] + ')');
+    const t = {
+      memo, li,
+      btn: li.querySelector('.tile-btn'),
+      player: li.querySelector('.player'),
+      seek: li.querySelector('.seek'),
+      cur: li.querySelector('.cur'),
+      dur: li.querySelector('.dur'),
+      msg: li.querySelector('.msg')
+    };
+    li.querySelector('.num').textContent = String(i + 1).padStart(2, '0');
+    li.querySelector('.title').textContent = memo.title;
+    li.querySelector('.desc').textContent = memo.note;
+    if (i === MEMOS.length - 1) li.querySelector('.badge').hidden = false;
+    t.seek.setAttribute('aria-label', 'Position in ' + memo.title);
+
+    t.btn.addEventListener('click', () => {
+      if (current === t) {
+        if (audio.paused) start(); else audio.pause();
+      } else {
+        select(t);
+      }
+    });
+
+    t.seek.addEventListener('input', () => {
+      if (current !== t || !isFinite(audio.duration)) return;
+      audio.currentTime = (t.seek.value / 1000) * audio.duration;
+      paint();
+    });
+
+    grid.appendChild(li);
+  });
+
+  audio.addEventListener('play', () => {
+    if (!current) return;
+    current.li.classList.add('is-playing');
+    current.btn.setAttribute('aria-pressed', 'true');
+  });
+  audio.addEventListener('pause', () => {
+    if (!current) return;
+    current.li.classList.remove('is-playing');
+    current.btn.setAttribute('aria-pressed', 'false');
+  });
+  const showDuration = () => { if (current) current.dur.textContent = fmt(audio.duration); };
+  audio.addEventListener('loadedmetadata', showDuration);
+  audio.addEventListener('durationchange', showDuration);
+  audio.addEventListener('timeupdate', paint);
+  audio.addEventListener('error', () => {
+    if (!current) return;
+    const t = current;
+    reset(t);
+    t.msg.textContent = "This recording isn't available yet (" + t.memo.file + ").";
+    t.msg.hidden = false;
+    current = null;
+  });
+})();
+</script>
+</body>
+</html>
