@@ -27,6 +27,25 @@
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 
+  /* ---------- MENU BAR ---------- */
+  .menubar{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-radius:999px;background:transparent;border:1px solid transparent}
+  .brand{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+  .brand:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:6px}
+  .menu-links{list-style:none;display:flex;align-items:center;gap:4px}
+  .menu-links a{display:block;padding:10px 16px;border-radius:999px;color:var(--text);text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;text-shadow:0 1px 12px rgba(0,0,0,.45);transition:background .2s,color .2s}
+  .menu-links a:hover,.menu-links a:focus-visible{background:rgba(255,255,255,.07);color:var(--orange);outline:none}
+  .menu-toggle{display:none}
+  .menu-toggle svg{width:18px;height:18px}
+  @media (max-width:760px){
+    .menubar{flex-wrap:wrap;border-radius:22px;padding:8px 8px 8px 16px}
+    .menubar.is-open{background:rgba(10,26,28,.94);border-color:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .menu-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:var(--text);font-family:var(--display);font-weight:700;font-size:15px;cursor:pointer}
+    .menu-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+    .menu-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 12px 6px 0}
+    .menubar.is-open .menu-links{display:flex}
+    .menu-links a{padding:14px 12px;border-radius:12px;font-size:17px}
+  }
+
   /* ---------- HEADER / HOME ---------- */
   .hero{
     position:relative;min-height:100vh;min-height:100svh;
@@ -55,6 +74,7 @@
   .gallery{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(160deg,var(--teal) 0%,var(--bg) 100%)}
   .slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease}
   .slide.is-on{opacity:1}
+  video.slide{display:block;width:100%;height:100%;object-fit:cover}
   .gallery::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,var(--bg) 0%,rgba(10,26,28,0) 16%),linear-gradient(90deg,rgba(10,26,28,0) 72%,rgba(10,26,28,.6) 100%)}
 
@@ -97,31 +117,72 @@
   .msg{padding:0 16px 20px 88px;font-size:15px;color:var(--rose)}
 
   @media (max-width:900px){
-    .split{grid-template-columns:1fr}
-    .gallery{position:relative;height:62vh;height:62svh;min-height:320px}
-    .gallery::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,26,28,0) 16%,rgba(10,26,28,0) 78%,var(--bg) 100%)}
-    .memos{min-height:0;padding:40px 24px 96px}
+    .split{grid-template-columns:42% 58%}
+    .memos{padding:96px 24px}
+    .tile-btn{gap:14px;padding:18px 10px}
+    .play{width:44px;height:44px}
+    .play svg{width:18px;height:18px}
+    .title{font-size:19px}
+    .desc{font-size:15.5px}
+    .player,.msg{padding:0 10px 16px 68px}
+    .tile + .tile::before{left:10px;right:10px}
   }
   @media (max-width:600px){
     .hero{padding:96px 20px 64px}
-    .memos{padding:32px 12px 88px}
-    .tile-btn{gap:16px;padding:20px 10px}
-    .player,.msg{padding:0 10px 18px 78px}
-    .tile + .tile::before{left:10px;right:10px}
+    .split{grid-template-columns:36% 64%}
+    .memos{padding:88px 12px 72px}
+    .memos h2{font-size:26px}
+    .hint{font-size:14px;margin:4px 0 16px}
+    .list{gap:4px}
+    .tile{border-radius:14px}
+    .tile-btn{display:grid;grid-template-columns:36px 1fr;column-gap:10px;row-gap:4px;align-items:center;padding:12px 8px;border-radius:14px}
+    .tile-text{display:contents}
+    .play{width:36px;height:36px}
+    .play svg{width:14px;height:14px}
+    .tile-meta{gap:8px}
+    .num{font-size:12px;letter-spacing:.18em}
+    .badge{font-size:11px;padding:3px 8px}
+    .title{grid-column:1 / -1;margin-top:6px;font-size:17px}
+    .desc{grid-column:1 / -1;font-size:14px;line-height:1.45}
+    .player,.msg{padding:0 8px 12px}
+    .times{font-size:12px}
+    .msg{font-size:13px}
+    .tile + .tile::before{left:8px;right:8px;top:-2px}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav class="menubar" id="menubar" aria-label="Main">
+  <a class="brand" href="#top">For Mom &amp; Dad</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    Menu
+  </button>
+  <!-- =====================================================
+       MENU LINKS: EDIT HERE
+       Each link is one line. Change the web address inside
+       href="..." and the words between > and </a>.
+       To add a link: copy a whole line and paste it below.
+       To remove a link: delete its whole line.
+       ===================================================== -->
+  <ul class="menu-links" id="menu-links">
+    <li><a href="https://example.com" target="_blank" rel="noopener">Link One</a></li>
+    <li><a href="https://example.com" target="_blank" rel="noopener">Link Two</a></li>
+    <li><a href="https://example.com" target="_blank" rel="noopener">Link Three</a></li>
+    <li><a href="https://caraabrown.github.io/ourdeedstands/" target="_blank" rel="noopener">Website that caused the meltdown</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
   <div class="hero-inner">
     <!-- EDIT: the small line above the headline -->
     <p class="eyebrow">Voice notes</p>
     <!-- EDIT: the big headline -->
-    <h1>I've Fucking Had It!</h1>
+    <h1>I'e Fucking Had it!</h1>
     <!-- EDIT: the sentence under the headline -->
-    <p class="lede">43 years of emotional chaos, neglect, disregard, sabatoge, betrayl...</p>
-    <a class="cue" href="#memos">Stop Splain'ing. Start listening
+   <p class="lede">43 years of emotional chaos, neglect, disregard, sabatoge, betrayl...</p>
+    <a class="cue" href="#memos">Stop Splain'ing. Start listening.
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
     </a>
   </div>
@@ -180,13 +241,15 @@ const MEMOS = [
 ];
 
 /* =====================================================
-   ROTATING PHOTOS (left side)
-   List the photo file names, spelled exactly as uploaded.
-   They show in this order and change every few seconds.
-   To add a photo: copy a name, paste it after a comma,
-   and change it.
+   ROTATING PHOTOS AND MOVIES (left side)
+   List the file names, spelled exactly as uploaded.
+   They show in this order, then start over.
+   Photos (.jpg or .png) stay up for SECONDS_PER_PHOTO.
+   Movies (.mp4) play once, silently, then the next one shows.
+   To add one: put a comma after the last name, then type
+   the new name inside quote marks.
    ===================================================== */
-const PHOTOS = [ "photo-1.jpg", "photo-2.jpg", "photo-3.jpg" ];
+const SLIDES = [ "movie-11.mp4", "movie-1.mp4", "image-2.png", "image-3.png","movie-2.mp4", "movie-3.mp4", "image-1.png", "image-4.png" ];
 const SECONDS_PER_PHOTO = 6;
 /* ===== Nothing below this line needs editing ===== */
 
@@ -198,22 +261,112 @@ const SECONDS_PER_PHOTO = 6;
     'linear-gradient(160deg,#fb973b 0%,#e84e5e 100%)',
     'linear-gradient(160deg,#68af9b 0%,#199181 100%)'
   ];
-  const slides = PHOTOS.map((file, i) => {
-    const s = document.createElement('div');
-    s.className = 'slide';
-    s.style.backgroundImage = 'url("' + encodeURI(file) + '"), ' + FALLBACKS[i % FALLBACKS.length];
-    box.appendChild(s);
-    return s;
+  const isMovie = f => /\.(mp4|m4v|mov|webm)$/i.test(f);
+  const wait = Math.max(2, Number(SECONDS_PER_PHOTO) || 6) * 1000;
+
+  const slides = SLIDES.map((file, i) => {
+    const movie = isMovie(file);
+    let el;
+    if (movie) {
+      el = document.createElement('video');
+      el.muted = true;
+      el.defaultMuted = true;
+      el.playsInline = true;
+      el.setAttribute('muted', '');
+      el.setAttribute('playsinline', '');
+      el.setAttribute('disablepictureinpicture', '');
+      el.setAttribute('disableremoteplayback', '');
+      el.preload = 'none';
+    } else {
+      el = document.createElement('div');
+      el.style.backgroundImage = 'url("' + encodeURI(file) + '"), ' + FALLBACKS[i % FALLBACKS.length];
+    }
+    el.className = 'slide';
+    box.appendChild(el);
+    return { el, file, movie, loaded: false, bad: false };
   });
   if (!slides.length) return;
-  let n = 0;
-  slides[0].classList.add('is-on');
-  if (slides.length < 2) return;
-  setInterval(() => {
-    slides[n].classList.remove('is-on');
-    n = (n + 1) % slides.length;
-    slides[n].classList.add('is-on');
-  }, Math.max(2, Number(SECONDS_PER_PHOTO) || 6) * 1000);
+
+  let cur = -1, timer = null, attempt = 0;
+
+  function load(s) {
+    if (!s || !s.movie || s.loaded) return;
+    s.loaded = true;
+    s.el.preload = 'auto';
+    s.el.src = encodeURI(s.file);
+  }
+
+  function nextIndex(from) {
+    for (let k = 1; k <= slides.length; k++) {
+      const j = (from + k) % slides.length;
+      if (!slides[j].bad) return j;
+    }
+    return -1;
+  }
+
+  function reveal(i) {
+    const old = cur > -1 ? slides[cur] : null;
+    slides[i].el.classList.add('is-on');
+    if (old && cur !== i) {
+      old.el.classList.remove('is-on');
+      if (old.movie) setTimeout(() => { if (!old.el.classList.contains('is-on')) old.el.pause(); }, 1600);
+    }
+    cur = i;
+    const n = nextIndex(i);
+    if (n > -1 && n !== i) load(slides[n]);
+  }
+
+  function advance(from) {
+    const n = nextIndex(from);
+    if (n === -1) return;
+    if (n === from && !slides[n].movie) return;
+    show(n);
+  }
+
+  function show(i) {
+    clearTimeout(timer);
+    const s = slides[i];
+    const my = ++attempt;
+    if (!s.movie) {
+      reveal(i);
+      timer = setTimeout(() => advance(i), wait);
+      return;
+    }
+    const v = s.el;
+    load(s);
+    let settled = false;
+    const finish = ok => {
+      if (settled || my !== attempt) return;
+      settled = true;
+      v.removeEventListener('playing', onPlaying);
+      v.removeEventListener('error', onError);
+      clearTimeout(timer);
+      if (ok && v.videoWidth === 0) { s.bad = true; ok = false; }
+      if (ok) {
+        reveal(i);
+        const only = nextIndex(i) === i;
+        v.loop = only;
+        v.onended = () => { if (my === attempt) advance(i); };
+        const ms = (isFinite(v.duration) && v.duration > 0) ? v.duration * 1000 + 4000 : 120000;
+        if (!only) timer = setTimeout(() => advance(i), ms);
+      } else {
+        v.pause();
+        timer = setTimeout(() => advance(i), 50);
+      }
+    };
+    const onPlaying = () => finish(true);
+    const onError = () => { s.bad = true; finish(false); };
+    v.addEventListener('playing', onPlaying);
+    v.addEventListener('error', onError);
+    timer = setTimeout(() => finish(false), 10000);
+    try { v.currentTime = 0; } catch (e) {}
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(err => { if (!err || err.name !== 'AbortError') s.bad = true; finish(false); });
+    }
+  }
+
+  show(0);
 })();
 
 (function () {
@@ -324,6 +477,20 @@ const SECONDS_PER_PHOTO = 6;
     t.msg.hidden = false;
     current = null;
   });
+})();
+
+(function () {
+  const bar = document.getElementById('menubar');
+  const btn = bar.querySelector('.menu-toggle');
+  const close = () => { bar.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => {
+    const open = !bar.classList.contains('is-open');
+    bar.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  bar.querySelectorAll('.menu-links a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
 })();
 </script>
 </body>
